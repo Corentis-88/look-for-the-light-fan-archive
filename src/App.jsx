@@ -51,7 +51,7 @@ function Home({go}) {
   return <>
     <section className="hero">
       <div className="hero-copy"><Kicker>AN INTERACTIVE LOVE LETTER</Kicker><h1>ENDURE.<br/><em>SURVIVE.</em><br/>REMEMBER.</h1><p>A field archive about the people, choices and strange beauty that made <i>The Last of Us</i> unforgettable.</p><div className="hero-actions"><button className="primary" onClick={()=>go('stories')}>OPEN THE ARCHIVE <ArrowRight/></button><button className="text-link" onClick={()=>go('arcade')}><Gamepad2/> PLAY THE ARCADE</button></div></div>
-      <div className="hero-visual painted-hero" aria-label="Original charcoal and watercolour illustration of Joel and Ellie crossing an overgrown city"><span className="scribble">Every path<br/>leaves a mark.</span><small>ORIGINAL CHARCOAL &amp; WATERCOLOUR • 2026</small></div>
+      <div className="hero-visual painted-hero" style={{'--hero-art': `url(${import.meta.env.BASE_URL}art/hero-joel-ellie-watercolour.png)`}} aria-label="Original charcoal and watercolour illustration of Joel and Ellie crossing an overgrown city"><span className="scribble">Every path<br/>leaves a mark.</span><small>ORIGINAL CHARCOAL &amp; WATERCOLOUR • 2026</small></div>
       <div className="hero-stamp">ISSUE<br/><b>01</b><span>THE<br/>SURVIVORS</span></div>
     </section>
     <section className="stat-strip"><div><b>{characters.length}</b><span>CHARACTER FILES</span></div><div><b>{enemies.length}</b><span>THREAT REPORTS</span></div><div><b>{(collectibles.cards?.length||0)+(collectibles.coins?.length||0)+(collectibles.comics?.length||0)}</b><span>COLLECTIBLES</span></div><div><b>3</b><span>MINI-GAMES</span></div></section>

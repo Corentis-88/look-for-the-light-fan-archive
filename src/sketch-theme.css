@@ -2017,7 +2017,7 @@ footer button::after {
 }
 
 .hero-visual.painted-hero {
-  background: #d8cfb8 url('/art/hero-joel-ellie-watercolour.png') center 72% / cover no-repeat;
+  background: #d8cfb8 var(--hero-art) center 72% / cover no-repeat;
   isolation: isolate;
 }
 

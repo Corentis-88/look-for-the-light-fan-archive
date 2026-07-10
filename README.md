@@ -1,5 +1,7 @@
 # Look for the Light
 
+**Live site:** https://corentis-88.github.io/look-for-the-light-fan-archive/
+
 An unofficial, non-commercial interactive fan archive celebrating *The Last of Us* video game series.
 
 ## Run locally

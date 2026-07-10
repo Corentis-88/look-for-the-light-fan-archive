@@ -2,6 +2,7 @@ import { useId } from 'react'
 
 const ink = '#171815'
 const paper = '#e7dfc9'
+const assetUrl = (path) => `${import.meta.env.BASE_URL}art/${path}`
 
 const CHARACTER_ATLAS = ['Ellie Williams','Joel Miller','Abby Anderson','Tess Servopoulos','Tommy Miller','Marlene','Dina','Jesse','Lev','Yara','Riley Abel','Sarah Miller','Bill','Frank','Henry Burrell','Sam Burrell','Maria Miller','Owen Moore','Mel','Manny Alvarez','Nora Harris','Isaac Dixon','Jerry Anderson','David','James','Robert','Eugene Linden','Seth','JJ','Anna','Cat']
 const ENEMY_ATLAS = ['Runner','Stalker','Clicker','Bloater','Shambler','Rat King','Rat King Stalker','Infected Horde','FEDRA Soldier','Hunter','Silver Lake Cannibal','WLF Soldier','Seraphite Archer','Seraphite Brute','Rattler','Guard Dog','Wild Boar']
@@ -97,7 +98,7 @@ export function CharacterPortrait({
   const atlasIndex = CHARACTER_ATLAS.indexOf(displayName)
   if (atlasIndex >= 0) {
     const sheet = Math.floor(atlasIndex / 8) + 1
-    return <AtlasPortrait src={`/art/characters-0${sheet}.png`} columns={4} rows={2} index={atlasIndex % 8} label={`Charcoal and watercolour portrait of ${displayName}`} className={className} style={style} />
+    return <AtlasPortrait src={assetUrl(`characters-0${sheet}.png`)} columns={4} rows={2} index={atlasIndex % 8} label={`Charcoal and watercolour portrait of ${displayName}`} className={className} style={style} />
   }
 
   return (
@@ -224,7 +225,7 @@ export function EnemyPortrait({
   const atlasIndex = ENEMY_ATLAS.indexOf(displayName)
   if (atlasIndex >= 0) {
     const human = atlasIndex >= 8
-    return <AtlasPortrait src={human ? '/art/enemies-human.png' : '/art/enemies-infected.png'} columns={human ? 3 : 4} rows={human ? 3 : 2} index={human ? atlasIndex - 8 : atlasIndex} label={`Charcoal and watercolour threat study of ${displayName}`} className={className} style={style} />
+    return <AtlasPortrait src={assetUrl(human ? 'enemies-human.png' : 'enemies-infected.png')} columns={human ? 3 : 4} rows={human ? 3 : 2} index={human ? atlasIndex - 8 : atlasIndex} label={`Charcoal and watercolour threat study of ${displayName}`} className={className} style={style} />
   }
 
   return (
@@ -333,7 +334,7 @@ export function CollectibleArt({
 
   if (item?.name) {
     const atlasIndex = isComic ? 0 : isCoin ? 2 : 1
-    return <div className={`painted-collectible-art ${className || ''}`} role="img" aria-label={accessibleLabel} style={{backgroundImage:'url(/art/collectibles-watercolour.png)',backgroundSize:'400% 100%',backgroundPosition:`${(atlasIndex / 3) * 100}% 0%`,...style}}><span>{displayName}</span></div>
+    return <div className={`painted-collectible-art ${className || ''}`} role="img" aria-label={accessibleLabel} style={{backgroundImage:`url(${assetUrl('collectibles-watercolour.png')})`,backgroundSize:'400% 100%',backgroundPosition:`${(atlasIndex / 3) * 100}% 0%`,...style}}><span>{displayName}</span></div>
   }
 
   return (
